@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b57oahww548u0"]
+
+[ext_resource type="Script" uid="uid://bwhsd7f1pqinh" path="res://Jugador.gd" id="1_ukil5"]
+[ext_resource type="PackedScene" uid="uid://rhptocghegcf" path="res://BalaJugador.tscn" id="2_7st5j"]
+[ext_resource type="Texture2D" uid="uid://b0tju8cntir6w" path="res://Sprites/navejugador.png" id="3_cvhml"]
+[ext_resource type="Texture2D" uid="uid://du3li1rvkux0h" path="res://Sprites/hitbox1.png" id="4_btb33"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qw2bf"]
+size = Vector2(8, 8)
+
+[node name="Jugador" type="Area2D" unique_id=913018389 groups=["jugador"]]
+script = ExtResource("1_ukil5")
+escena_bala = ExtResource("2_7st5j")
+
+[node name="SpriteNave" type="Sprite2D" parent="." unique_id=186236513]
+texture = ExtResource("3_cvhml")
+
+[node name="PuntoHitbox" type="Sprite2D" parent="." unique_id=340130420]
+position = Vector2(-1.3411045e-07, -1.3411045e-07)
+scale = Vector2(0.49999997, 0.49999997)
+texture = ExtResource("4_btb33")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1073946684]
+shape = SubResource("RectangleShape2D_qw2bf")
+
+[node name="PuntoDisparoIzq" type="Marker2D" parent="." unique_id=2082566541]
+position = Vector2(-8, -11)
+
+[node name="TimerDisparo" type="Timer" parent="." unique_id=1637570120]
+wait_time = 0.12
+autostart = true
+
+[node name="PuntoDisparoDer" type="Marker2D" parent="." unique_id=770984698]
+position = Vector2(8, -11)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="TimerDisparo" to="." method="_on_timer_disparo_timeout"]

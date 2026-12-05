@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dnsq4x6pf337o"]
+
+[ext_resource type="Script" uid="uid://ck3xtpq26d75" path="res://Jefe.gd" id="1_40twr"]
+[ext_resource type="PackedScene" uid="uid://bfwbdfn60xnoi" path="res://BalaEnemiga.tscn" id="2_454t3"]
+[ext_resource type="Texture2D" uid="uid://qwr7akbppmnu" path="res://Sprites/navejefe.png" id="2_vglgk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_454t3"]
+radius = 77.41447
+
+[node name="Jefe" type="Area2D" unique_id=304900520 groups=["enemigos"]]
+script = ExtResource("1_40twr")
+escena_bala_enemiga = ExtResource("2_454t3")
+vida_maxima = 5000
+
+[node name="SpriteJefe" type="Sprite2D" parent="." unique_id=884032375]
+texture = ExtResource("2_vglgk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1698617722]
+shape = SubResource("CircleShape2D_454t3")
+
+[node name="TimerPatron" type="Timer" parent="." unique_id=1625815749]
+wait_time = 0.35
+autostart = true
+
+[node name="PuntoOrigen" type="Marker2D" parent="." unique_id=654860915]
+position = Vector2(0, 13)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="TimerPatron" to="." method="_on_timer_patron_timeout"]

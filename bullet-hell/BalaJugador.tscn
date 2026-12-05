@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://rhptocghegcf"]
+
+[ext_resource type="Script" uid="uid://daclnhcuc14x2" path="res://BalaJugador.gd" id="1_jyjta"]
+[ext_resource type="Texture2D" uid="uid://cvs58btuxbr3g" path="res://Sprites/balajugador.png" id="2_64qwv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t872a"]
+
+[node name="BalaJugador" type="Area2D" unique_id=1807029604 groups=["balas_jugador"]]
+script = ExtResource("1_jyjta")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2107239829]
+texture = ExtResource("2_64qwv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1656651297]
+shape = SubResource("CircleShape2D_t872a")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=114899775]
+enable_node_path = NodePath("../CollisionShape2D")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

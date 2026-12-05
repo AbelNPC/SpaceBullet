@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bfwbdfn60xnoi"]
+
+[ext_resource type="Script" uid="uid://c56f8v4w87qjk" path="res://BalaEnemiga.gd" id="1_d0fuj"]
+[ext_resource type="Texture2D" uid="uid://bs2e5pc3dm5wr" path="res://Sprites/balaenemigo.png" id="2_o88jd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_84jh0"]
+radius = 5.0
+
+[node name="BalaEnemiga" type="Area2D" unique_id=1929222186 groups=["balas_enemigas"]]
+script = ExtResource("1_d0fuj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1259359908]
+texture = ExtResource("2_o88jd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1943477977]
+shape = SubResource("CircleShape2D_84jh0")
